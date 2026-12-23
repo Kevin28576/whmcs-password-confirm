@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<title>WHMCS 密碼確認</title>
+<style>
+  body { width: 300px; margin: 0; padding: 16px; font: 14px/1.6 "Noto Sans TC", "Microsoft JhengHei", sans-serif; color: #1f2937; }
+  h1 { margin: 0 0 4px; font-size: 16px; }
+  p { margin: 0 0 12px; }
+  .hint { color: #6b7280; font-size: 12px; }
+  .bad { color: #b91c1c; }
+  label { display: block; margin-bottom: 4px; }
+  .check { display: flex; gap: 8px; align-items: center; }
+  .field { box-sizing: border-box; width: 100%; margin-bottom: 10px; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; }
+  button { padding: 7px 14px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; font: inherit; cursor: pointer; }
+  button[type=submit] { border-color: #2563eb; background: #2563eb; color: #fff; }
+  hr { margin: 14px 0; border: 0; border-top: 1px solid #e5e7eb; }
+</style>
+<h1>WHMCS 密碼確認</h1>
+<p id="status" role="status"></p>
+<form id="form">
+  <label for="site">後台網址</label>
+  <input id="site" class="field" type="text" placeholder="https://example.com/admin" spellcheck="false" autocomplete="off" required>
+  <label for="password">管理員密碼</label>
+  <input id="password" class="field" type="password" autocomplete="off" required>
+  <label class="check"><input id="remember" type="checkbox"> 關閉瀏覽器後仍記住</label>
+  <p class="hint">勾選後，密碼會以未加密的形式存在這台電腦。不勾選時只放在記憶體，關閉瀏覽器就會清除。</p>
+  <button type="submit">儲存</button>
+  <button type="button" id="clear">清除設定</button>
+</form>
+<hr>
+<label class="check"><input id="enabled" type="checkbox"> 自動填入並送出</label>
+<script src="popup.js"></script>
+</html>
